@@ -1,0 +1,11 @@
+meta {
+  name: Get Dev Token
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:8001/v1/auth/dev-login
+  body: none
+  auth: inherit
+}

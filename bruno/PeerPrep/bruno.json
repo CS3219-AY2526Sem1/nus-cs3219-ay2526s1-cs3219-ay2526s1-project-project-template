@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "PeerPrep",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}
