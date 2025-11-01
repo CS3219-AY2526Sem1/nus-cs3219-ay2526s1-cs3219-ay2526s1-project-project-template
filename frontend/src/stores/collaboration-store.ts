@@ -5,6 +5,26 @@ import { toast } from "react-toastify";
 import { ProgrammingLanguage } from "@/utils/enums";
 import { collaborationConfig } from "@/utils/config";
 
+// Helper to get access token
+const getAccessToken = () => {
+  if (typeof window !== "undefined") {
+    return localStorage.getItem("accessToken");
+  }
+  return null;
+};
+
+// Helper to create authenticated axios config
+const getAuthConfig = () => {
+  const token = getAccessToken();
+  return token
+    ? {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    : {};
+};
+
 interface RoomDetails {
   roomId: string;
   questionId: string | null;
@@ -43,7 +63,10 @@ export const useCollaborationStore = create<CollaborationState>()(
     fetchRoomDetails: async (roomId: string) => {
       set({ isLoading: true, error: null });
       try {
-        const response = await axios.get(`${collaborationConfig.HTTP_URL}/api/v1/rooms/${roomId}`);
+        const response = await axios.get(
+          `${collaborationConfig.HTTP_URL}/api/v1/rooms/${roomId}`,
+          getAuthConfig(),
+        );
 
         if (response.data.success) {
           set({
@@ -79,6 +102,7 @@ export const useCollaborationStore = create<CollaborationState>()(
         const response = await axios.patch(
           `${collaborationConfig.HTTP_URL}/api/v1/rooms/${roomId}/language`,
           { language },
+          getAuthConfig(),
         );
 
         if (!response.data.success) {

@@ -95,7 +95,7 @@ services:
       WEB_BASE_URL: http://localhost:3000
       API_BASE_URL: http://localhost:8001
       PORT: 8001
-      EMAIL_USER: peerprep.team@gmail.com
+      EMAIL_USER: nguyen.cao.duy.0303@gmail.com
     networks:
       - cs3219-peerprep-network
 
@@ -116,6 +116,7 @@ services:
       - KAFKA_HOST=kafka
       - KAFKA_PORT=9092
       - KAFKA_BROKERS=kafka:9092
+      - JWT_SECRET=passw0rd123!@#
     depends_on:
       - mongodb
       - kafka
